@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book Finder - Search and manage your personal book library">
+  <title>Book Finder</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="src/css/main.css">
+  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="src/css/utilities.css">
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="container">
+      <div class="header__content">
+        <h1 class="header__title">
+          <a href="/" aria-label="Book Finder Home">📚 Book Finder</a>
+        </h1>
+        
+        <!-- Navigation -->
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="./index.html" class="nav__link nav__link--active" aria-label="Search books">
+                🔍 Search
+              </a>
+            </li>
+            <li class="nav__item">
+              <a href="src/pages/library.html" class="nav__link" aria-label="My library">
+                📖 My Library <span class="nav__badge" id="library-count">0</span>
+              </a>
+            </li>
+            <li class="nav__item">
+              <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+                🌙
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="main" role="main">
+    <div class="container">
+      
+      <!-- Search View -->
+      <section id="search-view" class="view view--active" aria-labelledby="search-heading">
+        <h2 id="search-heading" class="view__heading">Search Books</h2>
+        
+        <!-- Search Bar -->
+        <div class="search-bar">
+          <div class="search-bar__input-group">
+            <label for="search-input" class="sr-only">Search for books</label>
+            <input
+              type="text"
+              id="search-input"
+              class="search-bar__input"
+              placeholder="Enter a book title or author..."
+              aria-describedby="search-help"
+              autocomplete="off"
+            >
+            <button 
+              type="button" 
+              id="search-button"
+              class="btn btn--primary search-bar__button"
+              aria-label="Search books"
+            >
+              Search
+            </button>
+          </div>
+          <p id="search-help" class="search-bar__help">
+            Enter a book title or author name to search
+          </p>
+          <span id="search-result-info" class="search-bar__result-info"></span>
+        </div>
+
+        <!-- Search Results -->
+        <div id="search-results" class="results" role="region" aria-live="polite">
+          
+          <div class="results__message">
+            <p>Start searching to find books!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Library View -->
+      <section id="library-view" class="view" aria-labelledby="library-heading">
+        <h2 id="library-heading" class="view__heading">My Library</h2>
+        
+        <!-- Library Content -->
+        <div id="library-results" class="results" role="region" aria-live="polite">
+          <div class="results__message results__message--empty">
+            <p>Your library is empty.</p>
+            <p>Start searching to add books!</p>
+            <button class="btn btn--primary" onclick="if(window.app) window.app.switchView('search')">
+              Go to Search
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" role="region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Status Announcements -->
+  <div id="status-announcements" class="sr-only" aria-live="polite" aria-atomic="true" role="status"></div>
+
+  <!-- JavaScript -->
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

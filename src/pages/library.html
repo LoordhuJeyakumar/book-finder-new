@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Library - Book Finder">
+  <title>My Library - Book Finder</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/utilities.css">
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="container">
+      <div class="header__content">
+        <h1 class="header__title">
+          <a href="../index.html" aria-label="Book Finder Home">📚 Book Finder</a>
+        </h1>
+        
+        <!-- Navigation -->
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="../index.html" class="nav__link" aria-label="Search books">
+                🔍 Search
+              </a>
+            </li>
+            <li class="nav__item">
+              <span class="nav__link nav__link--active" aria-label="My library">
+                📖 My Library <span class="nav__badge" id="library-count">0</span>
+              </span>
+            </li>
+            <li class="nav__item">
+              <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+                🌙
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="main" role="main">
+    <div class="container">
+      <h2 class="view__heading">My Library</h2>
+      
+      <!-- Library Controls -->
+      <div class="library-controls">
+        <div class="library-controls__group">
+          <label for="search-library" class="sr-only">Search in library</label>
+          <input
+            type="text"
+            id="search-library"
+            class="library-controls__search"
+            placeholder="Search your library..."
+            aria-label="Search in library"
+          >
+        </div>
+        <div class="library-controls__group">
+          <label for="sort-library" class="library-controls__label">Sort by:</label>
+          <select id="sort-library" class="library-controls__sort" aria-label="Sort library">
+            <option value="recent">Recently Added</option>
+            <option value="title">Title A-Z</option>
+            <option value="author">Author A-Z</option>
+            <option value="year">Year (Newest First)</option>
+            <option value="dateAdded">Date Added (Oldest First)</option>
+          </select>
+        </div>
+        <div class="library-controls__group">
+          <button id="export-library" class="btn btn--secondary btn--sm" aria-label="Export library">
+            📥 Export Library
+          </button>
+        </div>
+      </div>
+      
+      <!-- Library Content -->
+      <div id="library-results" class="results" role="region" aria-live="polite">
+        <div class="results__message results__message--empty">
+          <p>Your library is empty.</p>
+          <p>Start searching to add books!</p>
+          <a href="../index.html" class="btn btn--primary">
+            Go to Search
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" role="region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Status Announcements -->
+  <div id="status-announcements" class="sr-only" aria-live="polite" aria-atomic="true" role="status"></div>
+
+  <!-- JavaScript -->
+  <script type="module" src="../js/pages/library.js"></script>
+</body>
+</html>
